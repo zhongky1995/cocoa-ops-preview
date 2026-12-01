@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首期私域运营流程白板 · 可可主角</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#292c24;background:#eeeee7;font:15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif}button,a{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #39738a;outline-offset:2px}.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px max(12px,2vw);background:#fffef9;border-bottom:1px solid #cfcec4}.bar nav,.zoom{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.bar button,dialog button{border:1px solid #d9d9ce;border-radius:6px;background:white;padding:5px 10px}.bar button:hover,.bar button[aria-pressed=true]{background:#e2ebdf;color:#214d43}.bar output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}.view{height:calc(100dvh - var(--bar,52px));overflow:auto;overscroll-behavior:contain;cursor:grab;background-color:#ebede6;background-image:radial-gradient(#cdcec3 .85px,transparent .85px);background-size:15px 15px}.view.drag{cursor:grabbing;user-select:none}.frame{margin:16px auto;position:relative}.sheet{width:1328px;transform-origin:top left;position:absolute;left:0;top:0;background:#fffef8;border:1px solid #d7d6c9;padding:32px 38px 22px}.mast{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}.mast h1{font:650 38px/1.17 "Songti SC","STSong",serif;letter-spacing:1px;margin:5px 0 0}.meta{color:#53634e;font-weight:650;letter-spacing:1px}.date{color:#60655b;text-align:right;font-size:14px}.legend{margin-top:6px;font-size:13px}.legend b{color:#39735e}.band{--ink:#315e4b;--light:#e7efdb;--edge:#b5c4a9;margin-top:22px}.band.project{--ink:#76462e;--light:#f4e8d8;--edge:#cfb69c}.band.assets{--ink:#37566e;--light:#e5edf0;--edge:#b5c7ce}.bandhead{display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--ink);padding:9px 0 11px}.bandhead h2{margin:0;color:var(--ink);font:650 23px/1.3 "Songti SC","STSong",serif}.bandhead p{margin:0;color:#555d53}.grid{display:grid;grid-template-columns:98px repeat(5,minmax(0,1fr));column-gap:20px;align-items:stretch}.rowlabel{align-self:center;color:var(--ink);font-weight:650;font-size:16px}.rowlabel small{display:block;font-weight:400;color:#62675e;font-size:12px}.step{position:relative;min-width:0;padding:9px 12px;background:var(--light);color:var(--ink);font-weight:650;border-radius:4px;font-size:17px}.step:not(:last-child):after,.route:not(:last-child):after{content:'→';position:absolute;left:calc(100% + 2px);top:50%;transform:translateY(-50%);color:var(--ink);font-size:16px}.opsrow{margin:8px 0}.note,.route,.asset,.metric{font:inherit;text-align:left;background:#fffefb;border:1px solid var(--edge);border-radius:6px;padding:10px 12px;position:relative;min-width:0}.sheet button:hover{background:var(--light);box-shadow:0 0 0 1px var(--edge)}.sheet button strong{display:block;font-size:17px;line-height:1.4;margin-bottom:4px}.sheet button small{font-size:14px;line-height:1.5;color:#52594f;display:block}.node:before{content:'↗';font-size:12px;color:var(--ink);float:right;margin-left:4px}.rail{display:flex;align-items:center;gap:12px;margin:9px 0 0 118px;padding:7px 12px;border-left:3px solid var(--edge);background:#f4f6eb;font-size:14px;color:#40573f}.rail b{white-space:nowrap}.analysisrow{margin-top:10px}.metric{background:#f4f6ed}.metric.first{grid-column:span 2}.metric.last{grid-column:span 2}.routegrid{display:grid;grid-template-columns:98px repeat(4,minmax(0,1fr));gap:20px}.route{border-top:3px solid var(--edge)}.route span{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}.cycle{margin:8px 0 0 118px;font-size:14px;color:#744f35}.assetgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.asset{border:0;border-left:3px solid var(--edge);border-radius:0;background:#f2f5f4}.asset b{color:var(--ink)}.foot{display:flex;justify-content:space-between;margin-top:20px;color:#6c7167;font-size:12px}.foot a{color:inherit}dialog{width:min(1250px,96vw);max-width:100%;height:93dvh;max-height:96dvh;padding:0;border:1px solid #c0c6ba;border-radius:12px;background:#fffefa;color:inherit}dialog::backdrop{background:#1e271ed9}dialog[open]{display:flex;flex-direction:column}.dialogbar{padding:12px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between}.dialogbar strong{display:block}.dialogbar small{color:#596559}.dialogbar button{flex:none}iframe{width:100%;border:0;flex:1;background:white;min-height:0}@media(max-width:650px){.bar{padding:6px;gap:3px}.bar button{padding:3px 6px;font-size:13px}.zoom output{font-size:12px;min-width:34px}.dialogbar{padding:7px}.dialogbar small{font-size:11px}dialog{width:99vw}}
+
+@media(max-width:650px){
+ body.reading .sheet{width:calc(100vw - 20px);padding:18px 14px}
+ .reading .mast,.reading .bandhead,.reading .foot{display:block}
+ .reading .mast{margin-bottom:16px}.reading .mast h1{font-size:27px}.reading .date{text-align:left;margin-top:8px}.reading .bandhead p{margin:5px 0}
+ .reading .grid,.reading .routegrid,.reading .assetgrid{grid-template-columns:1fr;gap:7px}
+ .reading .step{display:none}.reading .rowlabel{font-size:14px}.reading .rowlabel small{display:inline;margin-left:6px}
+ .reading #journey>.grid:first-of-type{display:none}.reading .journey-strip{display:none}.reading .opsrow .node strong:before{content:attr(data-step) '　';font-size:13px;color:var(--ink)}
+ .reading .metric,.reading .metric.first,.reading .metric.last{grid-column:auto}
+ .reading .route:not(:last-child):after{content:none}.reading .route{border-top:0;border-left:3px solid var(--edge)}.reading .route span{font-weight:600}
+ .reading .rail,.reading .cycle{margin:8px 0}.reading .rail{display:block}.reading .rail b{display:block}
+ .reading .foot span{display:block}.reading .foot a{display:inline-block;margin-top:8px}
+}
+.report-kinds .route:after{display:none}</style></head>
+<body>
+<header class="bar"><nav aria-label="白板定位"><button data-view="all">全图</button><button data-view="journey">顾客旅程</button><button data-view="project">活动与交付</button><button data-view="assets">资产入口</button></nav><div class="zoom"><button id="minus" aria-label="缩小">−</button><output id="ratio"></output><button id="plus" aria-label="放大">＋</button><button id="width">适合宽度</button></div></header>
+<main id="view" class="view" tabindex="0" aria-label="可滚动或拖动的流程白板"><div id="frame" class="frame"><article id="sheet" class="sheet">
+<header class="mast"><div><div class="meta">可可主角巧克力博物馆</div><h1>首期私域运营流程白板</h1></div><div class="date">2026.12 — 2027.02 · 方案确认稿<div class="legend"><b>→</b> 业务接续　 <b>↗</b> 打开原型页面</div></div></header>
+<section id="journey" class="band"><div class="bandhead"><h2>顾客旅程与运营跟进</h2><p>用户列表同时展示筛选人群、今日待办与超时人数。点人数可直接处理。</p></div>
+<div class="assetgrid" style="margin-bottom:12px"><button class="note node" data-page="team/users"><strong>工作台人数 → 待办名单</strong><small>总用户、待跟进、今日、超时均按当前条件去重。</small></button><button class="note node" data-page="team/users"><strong>标签 → 筛选人群</strong><small>勾选要包含或排除的标签，直接查看筛选名单。</small></button><button class="note node" data-page="team/users/profile/SUSER-S-103"><strong>打开一位顾客的档案</strong><small>核对订单、累计净消费、物流异常和历次评价。</small></button></div>
+<div class="grid journey-strip"><div class="rowlabel">顾客经历</div><div class="step">扫码添加好友</div><div class="step">回复与咨询</div><div class="step">选礼下单</div><div class="step">收货或自提</div><div class="step">反馈与再联系</div></div>
+<div class="grid opsrow"><div class="rowlabel">运营动作<small>私域运营后台</small></div>
+<button class="note node" data-page="team/users"><strong>建档、记来源</strong><small>区分公域与门店入口，安排首次接待。</small></button>
+<button class="note node" data-page="team/content"><strong>接待、发礼单</strong><small>记录需求，选用对应内容版本；未回复则约下次跟进。</small></button>
+<button class="note node" data-page="team/sync"><strong>关联订单、核款</strong><small>对照业务单号核收款，退款回到原单核减。</small></button>
+<button class="note node" data-page="team/work/operations/service"><strong>跟物流、核自提</strong><small>备货后登记运单或自提凭证，记录签收及异常。</small></button>
+<button class="note node" data-page="team/users"><strong>回访、留下一步</strong><small>登记体验与售后，按意愿安排补买、回店或分享。</small></button></div>
+<div class="rail"><b>↺ 回到同一份顾客档案</b><span>售后保留独立待办；补买关联新订单；分享带新按可追踪入口记入新客来源。</span></div>
+<div class="grid analysisrow"><div class="rowlabel">经营取数<small>按日期／门店／活动</small></div>
+<button class="metric first node" data-page="team/data"><strong>入口记录 → 有效新增</strong><small>按顾客去重；有参与登记才计活动参与。</small></button>
+<button class="metric last node" data-page="team/data"><strong>订单与退款 → 净成交与归因</strong><small>线上付款、门店自提只计一单。来源待核的交易单独列出。</small></button>
+<button class="metric node" data-page="team/data"><strong>核销与新增 → 回流</strong><small>回店核销和公开分享带新分别核对。</small></button></div></section>
+<section id="project" class="band project"><div class="bandhead"><h2>运营排期、报告与客户交付</h2><button class="node" data-page="team/calendar">打开运营日历 ↗</button></div>
+<div class="routegrid"><div class="rowlabel">上线与执行<small>以双旦礼单为例</small></div>
+<button class="route node" data-page="team/campaigns"><span>运营团队 · 活动执行</span><strong>检查上线条件</strong><small>核对门店、货盘、可寄城市；把待定规则列为待协调事项。</small></button>
+<button class="route node" data-page="brand/home"><span>品牌方 · 微信项目进展</span><strong>查看事项、直接确认</strong><small>品牌方确认可寄城市；店长确认本店事项。回执写回工作记录。</small></button>
+<button class="route node" data-page="team/content/edit/city-guide"><span>运营人员 · 私域内容</span><strong>编排礼单并安排发送</strong><small>引用礼盒图和短片，预览聊天或朋友圈。选择人群和时间，成员执行后登记实发版本。</small></button>
+<button class="route node" data-page="team/docs"><span>项目负责人 · 资料与交付</span><strong>汇总执行结果</strong><small>关联实际参与、成交、履约记录和复盘，形成当期成果。</small></button></div>
+<div class="routegrid" style="margin-top:10px"><div class="rowlabel">按月验收<small>以当期约定为准</small></div>
+<button class="route node" data-page="team/delivery"><span>团队后台</span><strong>提交确切版本</strong><small>选服务月及交付项，绑定成果版本和验收人。</small></button>
+<button class="route node" data-page="brand/delivery"><span>品牌方 · 微信月度验收</span><strong>查看提交件、确认</strong><small>在授权范围内核对提交版本，确认验收或要求补正。</small></button>
+<button class="route node" data-page="team/delivery"><span>团队后台</span><strong>查看回执、办理补正</strong><small>确认意见直接回到原提交件。团队按需办理补正、提交新版本。</small></button>
+<button class="route node" data-page="brand/delivery"><span>品牌方 · 微信月度验收</span><strong>回看结果</strong><small>按月查提交件及反馈。店长查看本店和共用信息。</small></button></div>
+<div class="routegrid report-kinds" style="margin-top:10px"><div class="rowlabel">对客报告<small>运营核对后导出</small></div><button class="route node" data-page="team/daily"><span>日报</span><strong>检查当日运营</strong><small>核对新增、跟进、成交与履约。</small></button><button class="route node" data-page="team/weekly"><span>周报</span><strong>复核本周活动</strong><small>看上周同期变化、活动新增、参与及归因成交。</small></button><button class="route node" data-page="team/monthly"><span>月报</span><strong>核对月度结果</strong><small>看月内逐日走势、活动表现与交付回执。</small></button><button class="route node" data-page="team/daily"><span>每种报告均可导出</span><strong>预览并导出长图</strong><small>确认日期、门店和说明，下载 PNG，供微信转发。</small></button></div>
+<div class="cycle">12 月 · 启动、首单与双旦执行　 →　 1 月 · 双旦复盘、复购与春节准备　 →　 2 月 · 春节复盘、未结售后与移交</div></section>
+<section id="assets" class="band assets"><div class="bandhead"><h2>随时查找与复用</h2><p>工作事项关联资产；在资产详情可直接查看原事项的负责人和最新进度。</p></div>
+<div class="assetgrid"><button class="asset node" data-page="team/assets"><strong>知识资产 · 项目资料</strong><small>查方案、SOP、礼单、复盘与提交版本，回看关联工作。</small></button><button class="asset node" data-page="team/userAssets"><strong>用户资产 · 顾客档案</strong><small>按来源和经营阶段查人，带筛选条件回到运营。</small></button><button class="asset node" data-page="team/systems"><strong>系统资产 · 接入与移交</strong><small>查企微、收银、履约的维护人、接入条件和交接说明。</small></button></div></section>
+<footer class="foot"><span>微信身份、企微与收银均使用模拟数据。真实接口与门店范围待客户系统盘点。</span><a href="wechat.html" target="_blank" rel="noopener">从模拟微信群进入 ↗</a></footer>
+</article></div></main>
+<dialog id="detail"><div class="dialogbar"><div><strong id="task"></strong><small id="hint"></small></div><button id="back" autofocus>返回白板</button></div><iframe title="原型操作页面"></iframe></dialog>
+<script>
+const byId=id=>document.getElementById(id);
+const view=byId('view'),sheet=byId('sheet'),frame=byId('frame'),detail=byId('detail'),preview=detail.querySelector('iframe');
+let scale=1,mode='width',drag;
+function draw(next){
+ scale=Math.max(.15,Math.min(2,next));sheet.style.transform='scale('+scale+')';
+ frame.style.width=Math.ceil(sheet.offsetWidth*scale)+'px';frame.style.height=Math.ceil(sheet.offsetHeight*scale)+'px';
+ byId('ratio').value=Math.round(scale*100)+'%';
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+}
+function layout(which){
+ mode=which;const reading=innerWidth<=650&&which!=='all';
+ document.body.classList.toggle('reading',reading);
+ if(reading){draw(1);view.scrollTo(0,which==='width'?0:byId(which).offsetTop);return}
+ const w=(view.clientWidth-20)/sheet.offsetWidth;
+ if(which==='all'||which==='width'){draw(which==='all'?Math.min(w,(view.clientHeight-32)/sheet.offsetHeight):w);view.scrollTo(0,0);return}
+ const region=byId(which);draw(Math.max(.92,w));view.scrollTo(0,Math.max(0,region.offsetTop*scale));
+}
+function resize(){document.body.style.setProperty('--bar',document.querySelector('.bar').offsetHeight+'px');if(mode!=='manual')layout(mode)}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>layout(b.dataset.view));
+byId('width').onclick=()=>layout('width');
+function changeZoom(mult){
+ const x=(view.scrollLeft+view.clientWidth/2-frame.offsetLeft)/scale,y=(view.scrollTop+view.clientHeight/2-frame.offsetTop+view.offsetTop)/scale;
+ mode='manual';draw(scale*mult);view.scrollTo(x*scale+frame.offsetLeft-view.clientWidth/2,y*scale+frame.offsetTop-view.offsetTop-view.clientHeight/2);
+}
+byId('plus').onclick=()=>changeZoom(1.2);byId('minus').onclick=()=>changeZoom(1/1.2);
+view.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button'))return;drag={x:e.clientX,y:e.clientY,left:view.scrollLeft,top:view.scrollTop};view.setPointerCapture(e.pointerId);view.classList.add('drag')});
+view.addEventListener('pointermove',e=>{if(drag)view.scrollTo(drag.left+drag.x-e.clientX,drag.top+drag.y-e.clientY)});
+view.addEventListener('lostpointercapture',()=>{drag=null;view.classList.remove('drag')});
+sheet.addEventListener('click',e=>{
+ const node=e.target.closest('[data-page]');if(!node)return;
+ byId('task').textContent=node.querySelector('strong').textContent;
+ byId('hint').textContent=node.querySelector('small').textContent;
+ preview.src='index.html#'+node.dataset.page;detail.showModal();
+});
+byId('back').onclick=()=>detail.close();detail.addEventListener('close',()=>preview.removeAttribute('src'));
+document.querySelectorAll('.opsrow strong').forEach((label,i)=>label.dataset.step=document.querySelectorAll('.step')[i].textContent);
+window.addEventListener('resize',resize);resize();
+</script></body></html>
