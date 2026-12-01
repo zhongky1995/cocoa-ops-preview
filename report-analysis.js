@@ -32,7 +32,7 @@ function sourceCoverage(source,store,from,to){
  const ranges=scopes.map(name=>state.reportCoverage[name]).filter(Boolean);
  if(ranges.length!==scopes.length)return {status:'待同步',available:false,full:false};
  const start=ranges.map(r=>r.from).sort().at(-1);
- const end=state.batches[source]?SERVICE_CLOCK.slice(0,10):ranges.map(r=>r.to).sort()[0];
+ const end=state.batches[source]?SERVICE_CLOCK.slice(0,10):state.reviewLedgerDay||ranges.map(r=>r.to).sort()[0];
  const first=from>start?from:start,last=to<end?to:end;
  if(first>last)return {status:'待同步',available:false,full:false};
  const full=first===from&&last===to;

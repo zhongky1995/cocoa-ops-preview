@@ -24,6 +24,47 @@ function indexPeople(data){
   data.people[s.person]??={id:s.person,name:s.customer,store:s.store,source:s.source,joined:s.created,origin:s.event,stage:'咨询',events:[],todos:[],logs:[]};
  }
 }
+function seedReviewDay(data){
+ const date='2026-12-18';
+ if(data.reviewLedgerDay===date)return;
+ // Stable IDs let returning reviewers keep their edits, tags and previously imported batches.
+ const customers=[
+  ['NJ01','可可豆','南京','门店扫码','双旦',true,'比较两款礼盒后，选了城市分享礼。'],
+  ['NJ02','栗子','南京','公域内容入口','双旦',true,'咨询周末到店可选的礼盒。'],
+  ['NJ03','小南','南京','门店扫码','双旦',true,'现场选购巧克力，已核销自提。'],
+  ['NJ04','阿棠','南京','企微日常接待','日常',true,'想了解黑巧的可可含量。'],
+  ['HF01','榛果','合肥','门店扫码','双旦',true,'买了两盒分享装，约下午取货。'],
+  ['HF02','小满','合肥','企微日常接待','日常',true,'线上下单后调整规格，已退差价。'],
+  ['HF03','小禾','合肥','公域内容入口','双旦',true,'看过活动礼单，希望收到到店提醒。'],
+  ['HF04','松露','合肥','门店扫码','日常',false,'已记录入口，等待好友验证。']
+ ];
+ const sales={
+  NJ01:{amount:12800,online:true,stage:'prepare',next:'核对礼盒包装后安排寄送。'},
+  NJ03:{amount:6800,online:false,stage:'followup',next:'回访自提体验和口味。'},
+  HF01:{amount:19800,online:true,stage:'receive',next:'下午核对提货凭证。'},
+  HF02:{amount:8800,online:true,stage:'prepare',next:'按调整后的规格备货。'}
+ };
+ for(const [key,name,store,source,event,valid,note] of customers){
+  const id='DEMO-'+key, sale=sales[key],order='SALE-'+key, participates=event==='双旦';
+  data.contacts.push({id,store,date,source,event,valid});
+  if(participates)data.participants.push({id:'JOIN-'+key,personId:id,store,date,event});
+  const person={id,name,store,source,origin:event,joined:date,stage:valid?'咨询':'新加',
+   events:participates?[{date,name:event}]:[],orders:sale?[order]:[],
+   todos:sale?[]:[{id:'next',kind:valid?'等顾客回复':'新加待接待',due:date+'T15:00',note}],
+   logs:[{date:date+' 10:00',note,event}]};
+  data.people[id]=person;
+  if(!sale)continue;
+  data.orders.push({id:order,date,store,event,online:sale.online,amount:sale.amount});
+  const pickup=['HF01','NJ03'].includes(key);
+  data.services.push({id:'DEMO-S-'+key,person:id,customer:name,store,source,event,created:date,
+   stage:sale.stage,owner:SERVICE_STAGES.find(step=>step.id===sale.stage).owner,next:sale.next,due:date+'T15:00',
+   orderRef:order,goods:'城市分享礼',fulfillment:pickup?'门店自提':'快递寄送',tracking:pickup?'演示自提凭证 '+key:'',
+   issue:null,history:[{at:date+'T10:00',label:'收款已核对',note,actor:'门店运营'}]});
+  if(key==='NJ03')person.reviews=[{at:date+' 11:30',note:'自提很方便，礼盒适合分给朋友。',order,source:'门店回访（模拟）'}];
+ }
+ data.refunds.push({id:'REFUND-HF02',order:'SALE-HF02',amount:1800,date});
+ data.reviewLedgerDay=date;
+}
 function upgradeWorkspace(data){
  seedReportHistory(data);
  initializeAssets(data);
@@ -56,6 +97,7 @@ function upgradeWorkspace(data){
   data.people.C2 && (data.people.C2.orders=['D1006']);
  }
  initializeCustomerTools(data);initializeTagGroups(data);initializeProjectLinks(data);initializeCalendar(data);initializeStudio(data);
+ seedReviewDay(data);
  indexOrderClaims(data);
  return data;
 }

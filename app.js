@@ -97,7 +97,7 @@ function inDashboardRange(date,range){
 function dashboardDateControls(){
  const {mode,from,to}=dashboardRange;
  const presets=[['today','今天'],['week','本周'],['month','本月'],['custom','自定义']];
- return '<div class="dashboard-dates"><div class="actions" role="group" aria-label="统计周期">'+presets.map(([key,label])=>
+ return '<div class="dashboard-dates"><span class="filter-caption">统计周期</span><div class="actions" role="group" aria-label="统计周期">'+presets.map(([key,label])=>
  '<button type="button" class="btn light" data-act="dashboardPeriod" data-val="'+key+'" aria-pressed="'+(mode===key)+'">'+label+'</button>').join('')+
  '</div><span class="meta">统计日期　'+e(from)+(to===from?'':' 至 '+e(to))+(dashboardRange.reportTo?' · 报告周期至 '+e(dashboardRange.reportTo):'')+'</span></div>';
 }
@@ -159,6 +159,14 @@ function taskDetail(id){
  if(!team())return dialog(t.title,body+'<div class="note sheettext">'+e(t.note)+'</div>'+taskAckPanel(t)+customerTaskDocs(t)+(t.evidence?'<dl class="details">'+info('记录依据',t.evidence)+info('确认或核实人',t.confirmedBy)+'</dl>':'')+EVENT_NAMES.filter(name=>t.event.includes(name)).map(name=>button('查看'+name+'活动','event',name)).join(' '));
  dialog(t.title,body+taskAckPanel(t)+taskAssets(t)+'<form id="taskForm" data-id="'+id+'"><label class="formlabel">执行状态<select name="status">'+options.map(v=>'<option '+(v===t.status?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="formlabel">责任岗位<input required name="owner" value="'+e(t.owner)+'"></label><label class="formlabel">结论或下一步<textarea required name="note">'+e(t.note)+'</textarea></label><label class="formlabel">确认或核实人<input name="by" value="'+e(t.confirmedBy)+'" placeholder="完成时填写"></label><label class="formlabel">依据摘要<input name="evidence" value="'+e(t.evidence)+'" placeholder="如：演示群中品牌方已确认寄送城市"></label>'+calendarInput('计划截止日','due','date',calendarDate(t.due))+calendarInput('截止时间','time','time',t.time)+field('可确认的身份','confirmRole',confirmationTarget(t),{choices:t.store==='全部'?['品牌负责人']:['品牌负责人','门店负责人']})+(t.decision?field('影响范围','impact',t.impact,{required:true,multiline:true}):'')+'<label class="check"><input type="checkbox" name="pub" '+(t.pub?'checked':'')+'>在客户项目进展中可见</label><p class="notice" role="alert"></p><button class="btn">保存事项</button></form>');
 }
+function dailyReceipts(orders){
+ const gross=orders.reduce((sum,o)=>sum+o.amount,0);
+ const rows=[['线上收款',true],['门店收款',false]].map(([title,online])=>{
+  const group=orders.filter(o=>o.online===online),amount=group.reduce((sum,o)=>sum+o.amount,0);
+  return '<div class="receipt-channel"><div><span>'+title+' <small>'+group.length+' 笔</small></span><b>'+money(amount)+'</b></div><div class="receipt-track"><i style="width:'+(gross?100*amount/gross:0)+'%"></i></div></div>';
+ }).join('');
+ return '<div class="receipt-total"><span>退款前实收</span><strong>'+money(gross)+'</strong></div>'+rows;
+}
 function dataPage(){
  const settings={...dashboardRange,store:role===STORE?'南京':storeFilter,event:eventFilter},s=stats(settings);
  const filters=
@@ -167,10 +175,10 @@ function dataPage(){
  const amounts=days.map(d=>s.orders.filter(o=>o.date===d).reduce((v,o)=>v+o.amount,0));const max=Math.max(1,...amounts);
  const bars=days.map((d,i)=>{const ratio=amounts[i]/max*76;return '<div class="barcol"><b style="bottom:'+ratio+'%">'+money(amounts[i])+'</b><div class="bar" style="height:'+ratio+'%"></div><span>'+d.slice(5).replace('-','/')+'</span></div>'}).join('');
  const scopeDates=[...s.orders,...s.contacts,...s.people].map(o=>o.date).sort();
- return head('经营数据','业务核对 · 模拟经营记录')+dashboardDateControls()+'<div class="filters">'+filters+'</div>'+
+ return head('经营数据','业务核对 · 模拟经营记录')+'<section class="dashboard-toolbar" aria-label="经营数据筛选">'+dashboardDateControls()+'<div class="filters dashboard-scope">'+filters+'</div></section>'+
  (scopeDates.length?'':'<div class="note">本周期暂无匹配的企微新增、活动参与或收款记录。可切换周期或调整筛选条件。</div>')+
  metricCards(s,settings)+
- '<div class="columns">'+panel('每日收款',bars?'<div class="meta">周期内有收款记录的日期 · 含线上与门店收款</div><div class="dashboard-chart"><div class="barwrap">'+bars+'</div></div>':empty('暂无收款记录'))+
+ '<div class="columns">'+panel(settings.from===settings.to?'当日收款构成':'每日收款',s.orders.length&&settings.from===settings.to?dailyReceipts(s.orders):bars?'<div class="meta">周期内有收款记录的日期 · 含线上与门店收款</div><div class="dashboard-chart"><div class="barwrap">'+bars+'</div></div>':empty('暂无收款记录'))+
  panel('口径与覆盖','<dl class="details">'+info('数据来源','模拟企微、活动登记与收银账单')+info('覆盖门店',role===STORE?'南京样例店':storeFilter==='全部'?'南京、合肥样例店':storeFilter+'样例店')+info('业务记录最新日期',scopeDates.at(-1)||'暂无记录')+info('有效新增','按稳定顾客标识去重，保留有效接待记录。')+info('归因成交','周期内活动订单的实收，扣除截至所选结束日的关联退款。')+'</dl>')+'</div><div class="sectiontitle"><h2>收款核对</h2><span class="sub">金额单位 · 元</span></div>'+
  panel('订单与退款',sourceCoverage('pos',settings.store,settings.from,settings.to).available?'<div class="summary"><div><small>业务订单</small><b>'+s.orders.length+' 笔</b></div><div><small>已核退款</small><b>'+money(s.refund)+'</b></div><div><small>净收款</small><b>'+money(s.net)+'</b></div><div><small>待归因</small><b>'+s.orders.filter(o=>o.event==='待归因').length+' 笔</b></div></div>'+'<details><summary>查看 '+s.orders.length+' 笔订单</summary>'+s.orders.slice().reverse().map(o=>entry('订单 '+o.id,o.store+' · '+o.date+' · '+(o.online?'线上':'门店')+' · '+o.event,money(o.amount),'order',o.id)).join('')+'</details>':empty('本期收银待同步'))+customerAnalytics(settings)+serviceOverview(settings)+sourcePanel(settings)+linksPanel(settings);
 }
@@ -178,10 +186,12 @@ function orderDetail(id){
  const o=state.orders.find(x=>x.id===id&&allowed(x.store));if(!o)return;
  const refunds=state.refunds.filter(r=>r.order===id&&(page!=='data'||r.date<=dashboardRange.to));
  const service=team()?state.services.find(item=>item.orderRef===id):null;
+ const owners=team()?orderClaims.get(id):null;
+ const person=owners?.size===1?state.people[[...owners][0]]:null;
  dialog('订单 '+id,'<dl class="details">'+info('收款来源','模拟收银')+info('门店与日期',o.store+' · '+o.date)+info('归因结果',o.event)+info('订单实收',money(o.amount))+info('退款明细',refunds.map(r=>r.id+' · '+money(r.amount)).join('、')||'无')+info('净收款',money(o.amount-refunds.reduce((s,r)=>s+r.amount,0)))+
  (o.attributionProof?info('归因依据',o.attributionProof):'')+'</dl>'+
  (team()?'<div class="actions">'+button('核对活动归因','attribute',id,'btn')+
- (service?button('查看服务 '+e(service.id),'serviceDetail',service.id):'')+'</div>':''));
+ (person?button('顾客档案 · '+e(person.name),'person',person.id):'')+(service?button('查看服务 '+e(service.id),'serviceDetail',service.id):'')+'</div>':''));
 }
 function submissionRows(month){
  return (state.delivery[month]||[]).flatMap(item=>item.submissions.map(sub=>({item,sub,doc:submissionDoc(sub)})).filter(row=>row.doc)).sort((a,b)=>b.sub.date.localeCompare(a.sub.date));
@@ -251,7 +261,7 @@ function resolveOrderConflict(form,val){
 }
 function syncPage(){return head('数据核对','团队后台 · 模拟数据源')+
  '<div class="note">本次使用 12 月 18 日固定样本。先预览增量、重复记录与退款，再更新客户看板。</div>'+
- orderConflictPanel()+'<div class="columns">'+['wecom','pos'].map(src=>panel(src==='wecom'?'企业微信 · 客户联系':'收银系统 · 交易账单','<dl class="details">'+info('来源方式','模拟批次 · 本地样本')+info('覆盖门店','南京、合肥样例店')+info('最新批次',state.batches[src]||'12 月 17 日 · 初始记录')+info('核对内容',src==='wecom'?'来源标识、门店、有效新增去重':'收款单、原单关联、退款与活动归因')+'</dl>'+button('预览模拟批次 '+ic('arrow'),'batch',src,'btn'))).join('')+'</div>'}
+ orderConflictPanel()+'<div class="columns">'+['wecom','pos'].map(src=>panel(src==='wecom'?'企业微信 · 客户联系':'收银系统 · 交易账单','<dl class="details">'+info('来源方式','模拟批次 · 本地样本')+info('覆盖门店','南京、合肥样例店')+info('最新批次',state.batches[src]||'12 月 18 日上午 · 演示底账')+info('核对内容',src==='wecom'?'来源标识、门店、有效新增去重':'收款单、原单关联、退款与活动归因')+'</dl>'+button('预览模拟批次 '+ic('arrow'),'batch',src,'btn'))).join('')+'</div>'}
 function batchDetail(src){
  if(!team())return;const plan=importPlan(src),add=plan.filter(p=>!p.duplicated).length;
  dialog('模拟批次 · '+(src==='pos'?'收款与退款':'企微新增'),'<div class="note">'+add+' 条可写入，'+(plan.length-add)+' 条重复。日期为 2026.12.18。</div>'+plan.map(p=>'<div class="entry"><div class="rowtext"><strong>'+e(p.row.id)+'</strong><small>'+e(p.row.order?'退款 → '+p.row.order+' · '+money(p.row.amount):p.row.store+' · '+p.row.event+(src==='wecom'?' · '+contactChannel(p.row):' · '+money(p.row.amount)))+'</small></div>'+tag(p.duplicated?'已存在':p.target==='refunds'?'退款核减':'新增')+'</div>').join('')+'<div class="actions">'+(add?button('确认写入模拟数据','applybatch',src,'btn'):'<button class="btn" disabled>无新增记录</button>')+button('查看经营数据','page','data')+'</div>');
@@ -295,7 +305,7 @@ function render(){
  const phone=new URLSearchParams(location.search).has('phone');
  const flowLink='<a class="toolbtn" href="flow.html">流程白板 ↗</a>';
  const review=(phone?'':flowLink)+(team()?button(ic('map')+'功能与接入','page','scope','toolbtn'):'')+'<a class="toolbtn" style="text-decoration:none" href="wechat.html">'+ic('user')+'微信客户体验</a>'+button(ic('map')+'角色走查','board','','toolbtn')+button(ic('help')+'本页说明','help','','toolbtn');
- $('#app').innerHTML='<div class="shell"><aside class="side"><div class="brand"><img src="品牌标志.jpg" alt="可可主角标志"><div><strong>运营工作台</strong><small>COCOA STAR</small></div></div><div class="navcap tiny">'+(team()?'团队后台':'客户看板')+'</div><nav>'+primaryNav()+'</nav><div class="sidefoot">'+review+'<span class="tiny">首期服务　2026.12–2027.02</span></div></aside><div><header class="top"><div class="crumb">可可主角巧克力博物馆 '+ic('right')+' <b>'+e(team()?'团队后台':'微信客户看板')+'</b></div><div class="tools"><span class="demo">模拟数据</span>'+(phone?'<span class="sub">'+e(role)+'</span>':button('<span class="avatar">'+(team()?'团':role===STORE?'店':'品')+'</span>'+e(role)+' '+ic('down'),'roles','','rolebtn'))+'</div></header><main id="main" class="content">'+sectionNav()+renderers[page]()+'<div class="mobileReview">'+(phone?'':flowLink+'<a class="textbtn" href="wechat.html">微信客户体验</a>'+button('角色走查','board','','textbtn'))+button('本页说明','help','','textbtn')+'</div></main></div><nav class="mobileNav">'+primaryNav()+'</nav></div>';
+ $('#app').innerHTML='<div class="shell"><aside class="side"><div class="brand"><img src="品牌标志.jpg" alt="可可主角标志"><div><strong>运营工作台</strong><small>COCOA STAR</small></div></div><div class="navcap tiny">'+(team()?'团队后台':'客户看板')+'</div><nav>'+primaryNav()+'</nav><div class="sidefoot">'+review+'<span class="tiny">首期服务　2026.12–2027.02</span></div></aside><div><header class="top"><div class="crumb"><span class="full-brand">可可主角巧克力博物馆</span><span class="short-brand">可可主角</span> '+ic('right')+' <b>'+e(team()?'团队后台':'微信客户看板')+'</b></div><div class="tools"><span class="demo">模拟数据</span>'+(phone?'<span class="sub">'+e(role)+'</span>':button('<span class="avatar">'+(team()?'团':role===STORE?'店':'品')+'</span>'+e(role)+' '+ic('down'),'roles','','rolebtn'))+'</div></header><main id="main" class="content">'+sectionNav()+renderers[page]()+'<div class="mobileReview">'+(phone?'':flowLink+'<a class="textbtn" href="wechat.html">微信客户体验</a>'+button('角色走查','board','','textbtn'))+button('本页说明','help','','textbtn')+'</div></main></div><nav class="mobileNav">'+primaryNav()+'</nav></div>';
  if(team()&&page==='content'&&$('#studioForm'))studioUpdateCount(studioReadConfig($('#studioForm')));
 }
 function help(){
