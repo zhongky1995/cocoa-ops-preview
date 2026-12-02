@@ -15,8 +15,12 @@
  .reading .rail,.reading .cycle{margin:8px 0}.reading .rail{display:block}.reading .rail b{display:block}
  .reading .foot span{display:block}.reading .foot a{display:inline-block;margin-top:8px}
 }
-.report-kinds .route:after{display:none}</style></head>
-<body>
+.report-kinds .route:after{display:none}body.flow-review { background: #f2e9dd; }
+.flow-review .bar, .flow-review .dialogbar { background: #fffbf5; border-color: #e3d2be; }
+.flow-review .bar button[aria-pressed=true] { color: #4e2f1e; background: #efdfcb; border-color: #bb987a; }
+.flow-review .sheet { box-shadow: 0 4px 18px #48271219; }
+</style></head>
+<body class="flow-review">
 <header class="bar"><nav aria-label="白板定位"><button data-view="all">全图</button><button data-view="journey">顾客旅程</button><button data-view="project">活动与交付</button><button data-view="assets">资产入口</button></nav><div class="zoom"><button id="minus" aria-label="缩小">−</button><output id="ratio"></output><button id="plus" aria-label="放大">＋</button><button id="width">适合宽度</button></div></header>
 <main id="view" class="view" tabindex="0" aria-label="可滚动或拖动的流程白板"><div id="frame" class="frame"><article id="sheet" class="sheet">
 <header class="mast"><div><div class="meta">可可主角巧克力博物馆</div><h1>首期私域运营流程白板</h1></div><div class="date">2026.12 — 2027.02 · 方案确认稿<div class="legend"><b>→</b> 业务接续　 <b>↗</b> 打开原型页面</div></div></header>
